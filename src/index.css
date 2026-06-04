@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+@import 'swiper/css/effect-fade';
+
+/* Default skin (Corporate Blue) — overridden by ThemeContext */
+:root {
+  --skin-primary: #2c3e50;
+  --skin-primary-dark: #243342;
+  --skin-accent: #e67e22;
+  --skin-accent-hover: #d35400;
+}
+
+@theme {
+  --color-guru-navy: var(--skin-primary);
+  --color-guru-navy-dark: var(--skin-primary-dark);
+  --color-guru-orange: var(--skin-accent);
+  --color-guru-orange-hover: var(--skin-accent-hover);
+  --color-guru-text: #2c2c2c;
+  --color-guru-muted: #5a5a5a;
+  --color-guru-gray: #656565;
+  --color-guru-border: #e6e2d6;
+  --color-guru-bg: #f9f9f9;
+  --color-guru-bg-alt: #f6f4f4;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lato', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-guru-text antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+.swiper-pagination-bullet {
+  @apply bg-white/50 opacity-100!;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: var(--skin-accent) !important;
+  transform: scale(1.25);
+}
